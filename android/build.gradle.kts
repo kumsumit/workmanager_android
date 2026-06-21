@@ -1,16 +1,13 @@
+import com.android.build.api.dsl.LibraryExtension
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
     id("com.android.library")
+    kotlin("android")
 }
 
 group = "dev.fluttercommunity.workmanager"
 version = "1.0-SNAPSHOT"
-
-allprojects {
-    repositories {
-        google()
-        mavenCentral()
-    }
-}
 
 android {
     namespace = "dev.fluttercommunity.workmanager"
@@ -18,11 +15,11 @@ android {
     compileSdk = 37
 
     sourceSets {
-        getByName("main") {
-            java.srcDir("src/main/kotlin")
+        named("main") {
+            java.setSrcDirs(listOf("src/main/kotlin"))
         }
-        getByName("test") {
-            java.srcDir("src/test/kotlin")
+        named("test") {
+            java.setSrcDirs(listOf("src/test/kotlin"))
         }
     }
 
@@ -39,9 +36,11 @@ android {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
     }
+}
 
-    kotlinOptions {
-        jvmTarget = "21"
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_21)
     }
 }
 
